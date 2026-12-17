@@ -3,12 +3,7 @@
         {{- $currentPage := . -}}
         {{ range .Site.Menus.main -}}
             <li>
-            {{ if strings.Contains .URL "https://cal.com/" }}
-                {{- $dataCalLink := replace .URL "https://cal.com/" "" -}}
-                <a data-cal-link="{{ $dataCalLink }}" href="#">{{ .Name }}</a>
-            {{ else }}
-                <a href="{{ .URL | relLangURL }}">{{ .Name }}</a>
-            {{ end }}
+            <a href="{{ .URL | relLangURL }}">{{ .Name }}</a>
             </li>
         {{- end }}
         {{- if .Site.Params.EnableGlobalLanguageMenu }}
